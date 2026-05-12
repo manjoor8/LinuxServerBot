@@ -74,7 +74,8 @@ function closeModal() {
 
 function toggleAuthFields() {
     const authType = document.getElementById('form-auth-type').value;
-    document.getElementById('password-group').classList.toggle('hidden', authType !== 'password');
+    // Password field is always needed (either for SSH login, private key passphrase, or sudo)
+    document.getElementById('password-group').classList.remove('hidden');
     document.getElementById('key-group').classList.toggle('hidden', authType !== 'key');
 }
 

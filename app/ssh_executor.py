@@ -21,12 +21,21 @@ def _sync_execute(server: Server, command: str, decrypt_fn) -> dict:
             client.connect(server.host, port=server.port, username=server.username, password=password, timeout=10)
         else:
             private_key_str = decrypt_fn(server.encrypted_private_key)
+            password = decrypt_fn(server.encrypted_password) if server.encrypted_password else None
             key_file = StringIO(private_key_str)
-            pkey = paramiko.RSAKey.from_private_key(key_file)
+            
+            # Try RSA first, then Ed25519
+            try:
+                pkey = paramiko.RSAKey.from_private_key(key_file, password=password)
+            except paramiko.ssh_exception.SSHException:
+                key_file.seek(0)
+                try:
+                    pkey = paramiko.Ed25519Key.from_private_key(key_file, password=password)
+                except Exception as e:
+                    # Fallback to a generic loader if possible, or re-raise
+                    raise Exception(f"Could not load private key: {str(e)}")
+
             client.connect(server.host, port=server.port, username=server.username, pkey=pkey, timeout=10)
-            # We might still need a password for sudo even with key auth
-            if server.encrypted_password:
-                password = decrypt_fn(server.encrypted_password)
         
         # Handle sudo: if command uses sudo, ensure it uses -S for stdin password
         exec_cmd = command
