@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.env
+secret.key
+linuxbot.db
+*.db-journal
+.venv/

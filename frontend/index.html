@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LinuxServerBot — AI Server Manager</title>
+    <meta name="description" content="AI-powered Linux server management agent">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="icon" type="image/png" href="/static/favicon.png">
+</head>
+<body>
+    <!-- TOP NAV BAR -->
+    <nav class="nav-bar">
+        <div class="nav-brand">
+            <span class="nav-icon">🤖</span>
+            <span class="nav-title">LinuxServerBot</span>
+        </div>
+        <div class="nav-tabs">
+            <button class="nav-tab active" data-tab="chat">💬 Chat</button>
+            <button class="nav-tab" data-tab="servers">🖥️ Servers</button>
+            <button class="nav-tab" data-tab="logs">📋 Logs</button>
+        </div>
+    </nav>
+
+    <!-- CHAT VIEW -->
+    <main id="view-chat" class="view active">
+        <div class="chat-container">
+            <div class="chat-header">
+                <select id="server-select" class="server-select">
+                    <option value="">Select a server...</option>
+                </select>
+                <div id="server-status" class="server-status"></div>
+            </div>
+            <div id="chat-messages" class="chat-messages">
+                <div class="chat-welcome">
+                    <h2>👋 Welcome to LinuxServerBot</h2>
+                    <p>Select a server and ask me to manage files, install packages, or check system status.</p>
+                    <div class="example-prompts">
+                        <button class="example-btn">List files in /var/www</button>
+                        <button class="example-btn">Check disk usage</button>
+                        <button class="example-btn">Install nginx</button>
+                        <button class="example-btn">Show system memory</button>
+                    </div>
+                </div>
+            </div>
+            <div class="chat-input-bar">
+                <input type="text" id="chat-input" placeholder="Ask me to manage your server..." autocomplete="off">
+                <button id="chat-send" class="btn-primary">Send</button>
+            </div>
+        </div>
+    </main>
+
+    <!-- SERVERS VIEW -->
+    <main id="view-servers" class="view">
+        <div class="servers-header">
+            <h1>Server Management</h1>
+            <button id="btn-add-server" class="btn-primary">+ Add Server</button>
+        </div>
+        <div id="server-grid" class="server-grid"></div>
+    </main>
+
+    <!-- LOGS VIEW -->
+    <main id="view-logs" class="view">
+        <div class="logs-header">
+            <h1>Audit Logs</h1>
+            <div class="log-filters">
+                <select id="log-filter-server" class="filter-select">
+                    <option value="">All Servers</option>
+                </select>
+                <select id="log-filter-status" class="filter-select">
+                    <option value="">All Status</option>
+                    <option value="success">Success</option>
+                    <option value="blocked">Blocked</option>
+                    <option value="error">Error</option>
+                </select>
+            </div>
+        </div>
+        <div id="logs-table-container" class="logs-table-container"></div>
+    </main>
+
+    <!-- MODAL: Add/Edit Server -->
+    <div id="server-modal" class="modal-overlay hidden">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 id="modal-title">Add Server</h2>
+                <button class="modal-close">&times;</button>
+            </div>
+            <form id="server-form" class="modal-form">
+                <input type="hidden" id="form-server-id">
+                <div class="form-group">
+                    <label for="form-name">Display Name</label>
+                    <input type="text" id="form-name" required placeholder="Production Web Server">
+                </div>
+                <div class="form-group">
+                    <label for="form-host">Host / IP</label>
+                    <input type="text" id="form-host" required placeholder="192.168.1.100">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="form-port">Port</label>
+                        <input type="number" id="form-port" value="22">
+                    </div>
+                    <div class="form-group">
+                        <label for="form-distro">Linux Distro</label>
+                        <input type="text" id="form-distro" placeholder="Ubuntu, CentOS, etc.">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="form-auth-type">Auth Type</label>
+                        <select id="form-auth-type">
+                            <option value="password">Password</option>
+                            <option value="key">Private Key</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="form-username">Username</label>
+                        <input type="text" id="form-username" required placeholder="root">
+                    </div>
+                </div>
+                <div class="form-group" id="password-group">
+                    <label for="form-password">Password</label>
+                    <input type="password" id="form-password" placeholder="••••••••">
+                </div>
+                <div class="form-group hidden" id="key-group">
+                    <label for="form-private-key">Private Key (PEM)</label>
+                    <textarea id="form-private-key" rows="4" placeholder="-----BEGIN RSA PRIVATE KEY-----"></textarea>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn-ghost modal-cancel">Cancel</button>
+                    <button type="submit" class="btn-primary">Save Server</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="/static/js/api.js"></script>
+    <script src="/static/js/servers.js"></script>
+    <script src="/static/js/chat.js"></script>
+    <script src="/static/js/logs.js"></script>
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
